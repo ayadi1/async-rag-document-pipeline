@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VaultRAG.Api/VaultRAG.Api.csproj" />
+    <Project Path="src/VaultRAG.Core/VaultRAG.Core.csproj" />
+    <Project Path="src/VaultRAG.Infrastructure/VaultRAG.Infrastructure.csproj" />
+    <Project Path="src/VaultRAG.Worker/VaultRAG.Worker.csproj" />
+  </Folder>
+</Solution>
