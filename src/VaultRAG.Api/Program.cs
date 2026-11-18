@@ -25,6 +25,7 @@ builder.Services.AddAuthentication(options =>
     options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
 });
 builder.Services.AddAuthorization();
+builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -36,6 +37,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.MapControllers();
 
 app.UseHttpsRedirection();
 
