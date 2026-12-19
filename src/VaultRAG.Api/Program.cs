@@ -1,12 +1,16 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 
+using VaultRAG.Api.Features.Users;
+using VaultRAG.Api.Middleware;
+using VaultRAG.Application;
+using VaultRAG.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure();
 
-//1. Register Authentication with JwtBearer as the default scheme
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -15,30 +19,33 @@ builder.Services.AddAuthentication(options =>
 })
 .AddJwtBearer(options =>
 {
-    // 2. Bind standard JwtBearerOptions from appsettings.json (e.g., Authority, Audience)
     builder.Configuration.GetSection("Jwt").Bind(options);
-
-    // 3. Disable legacy WS-Federation claim type mapping
     options.MapInboundClaims = false;
-
-    // 4. Require HTTPS metadata in non-development environments
     options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
 });
+
 builder.Services.AddAuthorization();
-builder.Services.AddControllers();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    app.UseHttpsRedirection();
+}
+
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapControllers();
-
-app.UseHttpsRedirection();
+app.MapUsersEndpoints();
 
 app.Run();
+
+public partial class Program
+{
+}

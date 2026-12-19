@@ -387,3 +387,44 @@ dotnet_naming_style.s_camelcase.required_suffix =
 dotnet_naming_style.s_camelcase.word_separator = 
 dotnet_naming_style.s_camelcase.capitalization = camel_case
 
+
+# --- VaultRAG boundaries ---------------------------------------------------
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_style_namespace_match_folder = true:warning
+
+# Complexity and coupling ceilings (warnings fail the build).
+dotnet_diagnostic.CA1502.severity = warning
+dotnet_code_quality.CA1502.threshold = 15
+dotnet_diagnostic.CA1506.severity = warning
+dotnet_code_quality.CA1506.threshold = 40
+dotnet_diagnostic.CA1852.severity = warning
+dotnet_diagnostic.CA2007.severity = none
+
+# Meziantou: method length budget.
+dotnet_diagnostic.MA0051.severity = warning
+MA0051.maximum_lines_per_method = 40
+MA0051.maximum_statements_per_method = 30
+MA0051.skip_local_functions = true
+
+# ConfigureAwait is unnecessary in ASP.NET Core.
+dotnet_diagnostic.MA0004.severity = none
+
+# AsyncFixer: keep the harmful rules, drop the stylistic one.
+dotnet_diagnostic.AsyncFixer01.severity = none
+dotnet_diagnostic.AsyncFixer02.severity = warning
+dotnet_diagnostic.AsyncFixer03.severity = warning
+dotnet_diagnostic.AsyncFixer04.severity = warning
+
+# Error is this repo's canonical result type; CA1716 flags it as a VB keyword.
+[**/Common/Results/Error.cs]
+dotnet_diagnostic.CA1716.severity = none
+
+# Result<T>.Ok/Fail are the intended factory API for a generic result type.
+[**/Common/Results/ResultOfT.cs]
+dotnet_diagnostic.CA1000.severity = none
+
+# Test method names use the Given_When_Then convention.
+[tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1812.severity = none

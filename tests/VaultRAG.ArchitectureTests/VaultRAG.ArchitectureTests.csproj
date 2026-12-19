@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="TngTech.ArchUnitNET.xUnitV3" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\VaultRAG.Api\VaultRAG.Api.csproj" />
+    <ProjectReference Include="..\..\src\VaultRAG.Application\VaultRAG.Application.csproj" />
+    <ProjectReference Include="..\..\src\VaultRAG.Domain\VaultRAG.Domain.csproj" />
+    <ProjectReference Include="..\..\src\VaultRAG.Infrastructure\VaultRAG.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\VaultRAG.Worker\VaultRAG.Worker.csproj" />
+  </ItemGroup>
+
+</Project>

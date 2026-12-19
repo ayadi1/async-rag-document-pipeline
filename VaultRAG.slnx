@@ -1,8 +1,14 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/VaultRAG.Api/VaultRAG.Api.csproj" />
-    <Project Path="src/VaultRAG.Core/VaultRAG.Core.csproj" />
+    <Project Path="src/VaultRAG.Application/VaultRAG.Application.csproj" />
+    <Project Path="src/VaultRAG.Domain/VaultRAG.Domain.csproj" />
     <Project Path="src/VaultRAG.Infrastructure/VaultRAG.Infrastructure.csproj" />
     <Project Path="src/VaultRAG.Worker/VaultRAG.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VaultRAG.ArchitectureTests/VaultRAG.ArchitectureTests.csproj" />
+    <Project Path="tests/VaultRAG.IntegrationTests/VaultRAG.IntegrationTests.csproj" />
+    <Project Path="tests/VaultRAG.UnitTests/VaultRAG.UnitTests.csproj" />
   </Folder>
 </Solution>
