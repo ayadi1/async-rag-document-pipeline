@@ -1,0 +1,14 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: client
+      glob: "src/VaultRAG.Client/**/*.{ts,tsx,js,json,css,md}"
+      run: pnpm --dir src/VaultRAG.Client run check
+    - name: api-format
+      glob: "**/*.{cs,csproj,slnx,props,editorconfig}"
+      run: dotnet format VaultRAG.slnx --verify-no-changes
+
+pre-push:
+  jobs:
+    - name: check
+      run: pnpm run check

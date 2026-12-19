@@ -482,4 +482,10 @@ $RECYCLE.BIN/
 *.swp
 
 # custom
-async-rag-document-pipeline-teaching/*
+async-rag-document-pipeline-teaching/
+
+# test and tooling output
+coverage/
+TestResults/
+*.trx
+src/VaultRAG.Client/dist/

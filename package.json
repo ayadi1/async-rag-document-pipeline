@@ -1,0 +1,19 @@
+{
+  "name": "vaultrag",
+  "private": true,
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=22.23.0"
+  },
+  "scripts": {
+    "check": "pnpm run check:client && pnpm run check:api",
+    "check:client": "pnpm --dir src/VaultRAG.Client run check",
+    "check:api": "dotnet build VaultRAG.slnx -warnaserror && node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && dotnet test tests/VaultRAG.UnitTests/VaultRAG.UnitTests.csproj --coverage --coverage-output \"$PWD/coverage/coverage.cobertura.xml\" --coverage-output-format cobertura && node tooling/check-coverage.mjs && dotnet test tests/VaultRAG.ArchitectureTests/VaultRAG.ArchitectureTests.csproj && dotnet format VaultRAG.slnx --verify-no-changes",
+    "check:integration": "dotnet test tests/VaultRAG.IntegrationTests/VaultRAG.IntegrationTests.csproj",
+    "format": "pnpm --dir src/VaultRAG.Client run format && dotnet format VaultRAG.slnx",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "lefthook": "^2.3.3"
+  }
+}
