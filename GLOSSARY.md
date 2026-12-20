@@ -46,12 +46,47 @@ A route-level, smart component that owns data fetching, routing and composition.
 _Avoid_: container, smart component, screen
 
 **UI Component**:
-A presentational component that receives props and renders JSX; it does not fetch or route.
+A presentational component that receives props and renders JSX; it does not fetch, route,
+or call hooks, and it receives any state it renders as props.
 _Avoid_: dumb component, presentational component, widget
 
 **Shared Module**:
 Code under `src/shared/` that any feature may use and that imports no feature.
 _Avoid_: common, utils, core
+
+## Client
+
+**HTTP Client**:
+The single shared component through which the client sends network requests; features
+declare endpoints and call it.
+_Avoid_: api wrapper, axios instance, fetcher
+
+**API Error**:
+A normalized failure returned by the HTTP Client, carrying the server's status, error
+code, and any field validation failures.
+_Avoid_: exception, failure, response error
+
+**Response Validation Error**:
+A failure caused by a response that does not match the expected contract; it is a bug,
+not an expected API failure.
+_Avoid_: parse error, schema error
+
+**Error Boundary**:
+The boundary that catches render failures and shows fallback UI.
+_Avoid_: global error handler, error catcher
+
+**Error Reporter**:
+The single seam through which unexpected client errors are forwarded to telemetry.
+_Avoid_: global error handler, logger
+
+**Form**:
+A client-side input flow with its own validation state and field-level failures; it is
+not server state.
+_Avoid_: form component, input group
+
+**Form Schema**:
+The validation rules for a Form, which also define the shape of its values.
+_Avoid_: validation rules, zod schema
 
 ## Product
 

@@ -11,13 +11,24 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 import { boundariesConfig } from './tooling/eslint/boundaries.js'
+import {
+  componentFormRestrictionRule,
+  fetchRestrictionRule,
+  formContextRestrictionRule,
+} from './tooling/eslint/rules.js'
 
 export default defineConfig([
   globalIgnores(['dist', 'coverage', 'node_modules', 'tooling/eslint/fixtures/**']),
 
   // Config files and scripts run in Node.
   {
-    files: ['*.{js,mjs,cjs}', 'tooling/**/*.{js,mjs}', 'vite.config.ts'],
+    files: [
+      '*.{js,mjs,cjs}',
+      'tooling/**/*.{js,mjs}',
+      'vite.config.ts',
+      'vitest.config.ts',
+      'vitest.setup.ts',
+    ],
     extends: [js.configs.recommended],
     languageOptions: {
       globals: { ...globals.node },
@@ -67,6 +78,15 @@ export default defineConfig([
     },
   },
 
+  // React Compiler: react-hook-form's watch() is incompatible. Use useWatch.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      'react-hooks/incompatible-library': 'error',
+    },
+  },
+
   // Complexity and size budgets.
   {
     files: ['src/**/*.{ts,tsx}'],
@@ -93,22 +113,31 @@ export default defineConfig([
     },
   },
 
-  // Only the API slice talks to the network.
+  // Network access lives in one shared client.
   {
     files: ['src/**/*.{ts,tsx}'],
     rules: {
-      'no-restricted-globals': [
-        'error',
-        {
-          name: 'fetch',
-          message: 'Call fetch only from src/features/*/api.',
-        },
-      ],
+      'no-restricted-globals': fetchRestrictionRule,
     },
   },
   {
-    files: ['src/features/*/api/**/*.{ts,tsx}'],
+    files: ['src/shared/http/**/*.{ts,tsx}'],
     rules: { 'no-restricted-globals': 'off' },
+  },
+
+  // react-hook-form belongs to form hooks; UI Components may import types only.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': formContextRestrictionRule,
+    },
+  },
+  {
+    files: ['src/features/*/components/**/*.{ts,tsx}', 'src/shared/components/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': componentFormRestrictionRule,
+    },
   },
 
   // Folder and feature boundaries.

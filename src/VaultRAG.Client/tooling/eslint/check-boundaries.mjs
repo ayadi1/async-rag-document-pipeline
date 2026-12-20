@@ -8,35 +8,48 @@ const eslint = new ESLint({
   overrideConfigFile: path.join(fixturesDirectory, 'eslint.config.js'),
 })
 
-const results = await eslint.lintFiles([
-  'src/features/users/pages/ValidPage.tsx',
-  'src/features/users/pages/CrossFeaturePage.tsx',
-  'src/features/users/components/LeakyComponent.tsx',
-])
+const expectations = [
+  { file: 'src/features/users/pages/ValidPage.tsx', rule: null },
+  { file: 'src/features/users/components/TypeOnlyForm.tsx', rule: null },
+  { file: 'src/shared/http/allowed-fetch.ts', rule: null },
+  { file: 'src/features/users/pages/CrossFeaturePage.tsx', rule: 'boundaries/dependencies' },
+  { file: 'src/features/users/components/LeakyComponent.tsx', rule: 'boundaries/dependencies' },
+  { file: 'src/features/users/api/LeakyFetch.ts', rule: 'no-restricted-globals' },
+  {
+    file: 'src/features/users/components/FormComponent.tsx',
+    rule: '@typescript-eslint/no-restricted-imports',
+  },
+  {
+    file: 'src/features/users/hooks/UseFormContext.ts',
+    rule: '@typescript-eslint/no-restricted-imports',
+  },
+  { file: 'src/features/users/hooks/WatchHook.ts', rule: 'react-hooks/incompatible-library' },
+]
 
+const results = await eslint.lintFiles(expectations.map(({ file }) => file))
 const byFile = (suffix) => results.find((result) => result.filePath.endsWith(suffix))
 
 const failures = []
-const valid = byFile('ValidPage.tsx')
-const crossFeature = byFile('CrossFeaturePage.tsx')
-const leakyComponent = byFile('LeakyComponent.tsx')
 
-if (!valid || valid.messages.length > 0) {
-  failures.push(
-    `ValidPage.tsx should pass, got: ${valid?.messages.map((message) => message.message).join('; ')}`,
-  )
-}
+for (const { file, rule } of expectations) {
+  const result = byFile(file)
 
-for (const [name, result] of [
-  ['CrossFeaturePage.tsx', crossFeature],
-  ['LeakyComponent.tsx', leakyComponent],
-]) {
-  const boundaryViolation = result?.messages.some(
-    (message) => message.ruleId === 'boundaries/dependencies',
-  )
+  if (!result) {
+    failures.push(`${file} was not linted.`)
+    continue
+  }
 
-  if (!boundaryViolation) {
-    failures.push(`${name} should violate boundaries/dependencies but did not.`)
+  if (rule === null) {
+    if (result.messages.length > 0) {
+      const messages = result.messages.map((message) => message.message).join('; ')
+      failures.push(`${file} should pass, got: ${messages}`)
+    }
+    continue
+  }
+
+  if (!result.messages.some((message) => message.ruleId === rule)) {
+    const got = result.messages.map((message) => message.ruleId).join(', ') || 'no messages'
+    failures.push(`${file} should violate ${rule}, got: ${got}`)
   }
 }
 
@@ -45,4 +58,4 @@ if (failures.length > 0) {
   process.exit(1)
 }
 
-console.log('Boundary fixtures behaved as expected: valid passes, violations fail.')
+console.log('Fixture proofs behaved as expected: valid passes, violations fail.')
