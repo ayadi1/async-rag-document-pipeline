@@ -16,7 +16,8 @@ pnpm --dir src/VaultRAG.Client dev
 dotnet run --project src/VaultRAG.Api
 ```
 
-See [AGENTS.md](./AGENTS.md) for the engineering rules and [GLOSSARY.md](./GLOSSARY.md)
+See [AGENTS.md](./AGENTS.md) for the engineering rules, [LEARNING.md](./LEARNING.md) for
+how tickets and sessions keep the work a learning exercise, and [GLOSSARY.md](./GLOSSARY.md)
 for the project vocabulary.
 
 ### Key Architectural Highlights
