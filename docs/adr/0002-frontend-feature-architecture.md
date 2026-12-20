@@ -10,3 +10,6 @@ other's internals, and `shared/` never imports a feature.
 
 Considered options: a global container/presentational split (harder to delete a feature
 and easy to leak across features); unenforced feature folders (drift).
+
+_Amended by ADR-0005_: network access lives in `src/shared/http/`; feature `api/` files
+declare endpoints and call that client instead of calling `fetch` directly.

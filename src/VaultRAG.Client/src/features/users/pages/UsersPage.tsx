@@ -1,4 +1,4 @@
-import { UnauthorizedError } from '../api/users.api'
+import { isUnauthorized } from '../../../shared/http/errors'
 import { UserCard } from '../components/UserCard'
 import { useCurrentUser } from '../hooks/useCurrentUser'
 
@@ -9,7 +9,7 @@ export function UsersPage() {
     return <p>Loading…</p>
   }
 
-  if (error instanceof UnauthorizedError) {
+  if (isUnauthorized(error)) {
     return <p>You are not signed in.</p>
   }
 
